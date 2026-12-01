@@ -90,113 +90,50 @@ In software systems serving Chinese users, bundling consents into a single "Term
 4. **Surveillance & Facial Recognition**: Using facial recognition or biometric devices in public venues for purposes other than public security (PIPL Article 26).
 5. **Processing Sensitive Personal Information**: Financial accounts, biometric identifiers, health status, religious beliefs, medical history, location tracking, and personal data of minors under 14 (PIPL Article 29).
 
-### Frontend & UX Implementation Checklist
+### Frontend & UX Implementation Matrix
 
-To satisfy CAC enforcement guidelines, frontend engineering and product design teams must adhere to the following rules:
+To satisfy CAC regulatory enforcement, product and engineering teams must follow these exact interface requirements:
 
-* **Rule 1: No Pre-Ticked Checkboxes:** All separate consent checkboxes must default to unchecked (`defaultChecked = false`). Pre-ticked boxes are explicitly declared invalid under PIPL Article 14.
-* **Rule 2: Specific Identity Disclosure:** You must explicitly name the overseas receiving legal entity, physical jurisdiction (e.g., Frankfurt, Germany), contact email, and data retention scope directly within the notice.
-* **Rule 3: Granular Opt-Ins:** Never bundle cross-border transmission into the primary "Terms of Service" checkbox. They must be independently checkable.
-* **Rule 4: Tamper-Proof Audit Logging:** When a user checks the separate consent box, record `user_id`, `timestamp_utc`, `policy_version_id`, `ip_address`, and the cryptographic hash of the displayed notice text in your compliance log table.
-
----
-
-### Visual UI Pattern: Compliant Separate Consent
-
-Here is how a fully compliant registration screen renders for Chinese end-users:
-
-<div class="my-6 rounded-xl border border-slate-700 bg-slate-900/90 p-6 not-prose text-slate-100 shadow-xl">
-  <div class="text-xs font-mono uppercase tracking-wider text-blue-400 font-semibold mb-3 flex items-center justify-between">
-    <span>Live Interface Simulation (End-User View)</span>
-    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px]">PIPL Compliant</span>
-  </div>
-  
-  <div class="space-y-4">
-    <!-- General Consent -->
-    <label class="flex items-start space-x-3 text-xs text-slate-300 cursor-pointer">
-      <input type="checkbox" checked class="mt-0.5 w-4 h-4 rounded text-blue-600 bg-slate-950 border-slate-700 focus:ring-0" />
-      <span>I have read and agree to the <strong>General Platform Terms of Service</strong> and <strong>Standard Privacy Notice</strong>.</span>
-    </label>
-
-    <!-- PIPL Mandatory Separate Consent Box -->
-    <div class="rounded-lg border border-amber-500/40 bg-amber-950/20 p-4 space-y-2.5">
-      <div class="flex items-center space-x-2 text-amber-400 text-xs font-semibold">
-        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
-        </svg>
-        <span>Mandatory Statutory Notice: Cross-Border Data Transfer (PIPL Art. 39)</span>
-      </div>
-      <p class="text-[11px] text-amber-200/80 leading-relaxed">
-        To provide unified authentication and customer support, your basic profile (registered email, account ID, and purchase history) will be transmitted to and stored by our global headquarters: <strong>Acme Global Corp GmbH</strong> located in <strong>Frankfurt, Germany</strong> (Contact: <a href="mailto:privacy@acme.com" class="underline text-amber-300">privacy@acme.com</a>).
-      </p>
-      <label class="flex items-start space-x-2 text-xs font-medium text-amber-100 pt-1 cursor-pointer">
-        <input type="checkbox" class="mt-0.5 w-4 h-4 rounded text-amber-600 bg-slate-950 border-amber-500/50 focus:ring-0" />
-        <span>I provide my explicit, separate consent to the cross-border transmission of my personal data as specified above.</span>
-      </label>
-    </div>
-
-    <button type="button" class="w-full py-2 px-4 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow transition-colors">
-      Create Account
-    </button>
-  </div>
-</div>
+| UX Requirement | Statutory Basis | Compliant Design Pattern | Non-Compliant Anti-Pattern (Illegal) |
+| :--- | :--- | :--- | :--- |
+| **Opt-In State** | PIPL Art. 14 | Checkbox must **default to unchecked** (`false`). | Pre-ticked checkbox or opt-out only. |
+| **Notice Granularity** | PIPL Art. 29 | Displayed in a **distinct, highlighted container**. | Concealed inside a 50-page Terms of Service hyperlink. |
+| **Recipient Disclosure** | PIPL Art. 39 | Explicitly names overseas legal entity, country, and contact email. | Vague statements like "shared with global affiliates". |
+| **Consent Independence** | PIPL Art. 14 & 39 | Can be checked or unchecked **independently** from general terms. | Single omnibus checkbox that bundles general terms with data export. |
 
 ---
 
-### React / Tailwind Source Code Implementation
+### Standard UI Wireframe: Compliant Dual-Consent Architecture
 
-Engineers can reference the following clean component pattern to implement the separate consent mechanism:
+The following wireframe illustrates the required layout for Chinese user onboarding flows:
 
-```tsx
-// Compliant PIPL Cross-Border Consent Pattern Example
-export function PIPLRegistrationForm() {
-  const [generalAgreed, setGeneralAgreed] = useState(false);
-  const [crossBorderAgreed, setCrossBorderAgreed] = useState(false);
-
-  return (
-    <form onSubmit={handleRegistration} className="space-y-4">
-      {/* 1. General Terms of Service */}
-      <label className="flex items-center space-x-2">
-        <input 
-          type="checkbox" 
-          checked={generalAgreed}
-          onChange={(e) => setGeneralAgreed(e.target.checked)} 
-        />
-        <span>I agree to General Terms of Service & Privacy Policy.</span>
-      </label>
-
-      {/* 2. PIPL Mandatory Separate Consent: Cross-Border Transfer */}
-      <div className="border border-amber-500/40 p-4 rounded bg-amber-950/20">
-        <h4 className="font-semibold text-amber-300 text-sm">
-          Cross-Border Data Transfer Notice (PIPL Art. 39)
-        </h4>
-        <p className="text-xs text-amber-200/80 mt-1">
-          Your account profile (email, transaction history) will be processed by our global servers
-          in Frankfurt, Germany (Data Recipient: Acme Global Corp GmbH, privacy@acme.com).
-        </p>
-        <label className="flex items-center space-x-2 mt-2">
-          <input 
-            type="checkbox" 
-            checked={crossBorderAgreed}
-            onChange={(e) => setCrossBorderAgreed(e.target.checked)} 
-          />
-          <span className="text-xs font-medium text-amber-100">
-            I explicitly consent to the cross-border transfer of my personal data as described above.
-          </span>
-        </label>
-      </div>
-
-      <button 
-        type="submit" 
-        disabled={!generalAgreed || !crossBorderAgreed}
-        className="btn-primary"
-      >
-        Complete Registration
-      </button>
-    </form>
-  );
-}
 ```
+┌────────────────────────────────────────────────────────────────────────┐
+│  REGISTRATION / ONBOARDING STEP                                        │
+├────────────────────────────────────────────────────────────────────────┤
+│                                                                        │
+│  [✓] I have read and agree to the General Platform Terms of Service    │
+│      and Basic Privacy Policy.                                         │
+│                                                                        │
+│  ┌──────────────────────────────────────────────────────────────────┐  │
+│  │ ⚠️ MANDATORY STATUTORY NOTICE: Cross-Border Data Transfer         │  │
+│  │    (China Personal Information Protection Law - Article 39)      │  │
+│  │                                                                  │  │
+│  │ Data Recipient : Acme Global Corp GmbH                           │  │
+│  │ Location       : Frankfurt, Germany                              │  │
+│  │ Contact Email  : privacy@acme.com                                │  │
+│  │ Data Transferred: Account ID, Email, Transaction History         │  │
+│  │ Purpose        : Centralized authentication and customer service │  │
+│  │                                                                  │  │
+│  │ [ ] I explicitly consent to the cross-border transmission        │  │
+│  │     of my personal data as described above.                      │  │
+│  └──────────────────────────────────────────────────────────────────┘  │
+│                                                                        │
+│  [ Complete Registration Button ]                                      │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+> **Engineering Audit Rule:** When the user checks the separate consent box, log `user_id`, `timestamp_utc`, `policy_version_id`, `ip_address`, and the cryptographic hash of the notice text into an immutable compliance table for at least 3 years to satisfy statutory CAC recordkeeping audits.
 
 ---
 
