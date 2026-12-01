@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+export async function getStaticPaths() {
+  const categories = [
+    {
+      slug: 'cloud-infrastructure',
+      name: 'Cloud & Infrastructure',
+      badge: 'MIIT & Telecom',
+      description: 'Technical blueprints and regulatory filings for server hosting, ICP licenses, and CDN routing within Mainland China.',
+      regulators: ['MIIT (Ministry of Industry and Information Technology)', 'National Public Security Bureau (PSB)'],
+      color: 'from-blue-600/20 to-indigo-600/10 border-blue-500/30 text-blue-400',
+    },
+    {
+      slug: 'legal-compliance',
+      name: 'Legal & Privacy Compliance',
+      badge: 'PIPL & CAC',
+      description: 'Navigating China Personal Information Protection Law (PIPL), Data Security Law (DSL), and cross-border transfer approvals.',
+      regulators: ['CAC (Cyberspace Administration of China)', 'State Administration for Market Regulation (SAMR)'],
+      color: 'from-purple-600/20 to-pink-600/10 border-purple-500/30 text-purple-400',
+    },
+    {
+      slug: 'fintech-payments',
+      name: 'FinTech & Payments',
+      badge: 'SAFE & Payments',
+      description: 'Direct and aggregator integration for WeChat Pay and Alipay, foreign currency repatriation, and cross-border settlement.',
+      regulators: ['PBOC (People\'s Bank of China)', 'SAFE (State Administration of Foreign Exchange)'],
+      color: 'from-emerald-600/20 to-teal-600/10 border-emerald-500/30 text-emerald-400',
+    },
+    {
+      slug: 'enterprise-systems',
+      name: 'Enterprise IT & Software',
+      badge: 'ERP & Fapiao',
+      description: 'Architecting multinational ERPs for Golden Tax IV electronic invoicing (数电发票), WeCom integrations, and localized SaaS.',
+      regulators: ['STA (State Taxation Administration)', 'Ministry of Finance (MOF)'],
+      color: 'from-amber-600/20 to-orange-600/10 border-amber-500/30 text-amber-400',
+    },
+  ];
+
+  const allPosts = await getCollection('posts');
+
+  return categories.map((cat) => ({
+    params: { category: cat.slug },
+    props: {
+      categoryInfo: cat,
+      posts: allPosts.filter((p) => p.data.category === cat.slug),
+    },
+  }));
+}
+
+const { categoryInfo, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`${categoryInfo.name} | ChinaTechStack`}
+  description={categoryInfo.description}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <!-- Header Banner -->
+    <div class={`rounded-2xl border p-8 lg:p-12 bg-gradient-to-br ${categoryInfo.color} mb-12`}>
+      <div class="max-w-3xl">
+        <span class="inline-block px-3 py-1 rounded-md text-xs font-mono font-semibold uppercase tracking-wider bg-slate-900/60 border border-slate-700 text-white mb-4">
+          {categoryInfo.badge} Vertical
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+          {categoryInfo.name}
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
+          {categoryInfo.description}
+        </p>
+
+        <!-- Regulatory bodies -->
+        <div class="pt-4 border-t border-slate-700/60 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-400 font-mono">Governing Authorities:</span>
+          {categoryInfo.regulators.map((reg: string) => (
+            <span class="inline-flex items-center px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-700 font-mono text-[11px]">
+              {reg}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="space-y-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold text-white tracking-tight">
+          In-Depth Guides & Technical Specifications
+        </h2>
+        <span class="text-xs text-slate-400 font-mono">
+          {posts.length} {posts.length === 1 ? 'guide' : 'guides'} available
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

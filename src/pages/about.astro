@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About Us & Research Methodology | ChinaTechStack"
+  description="Learn about ChinaTechStack's mission, our editorial independence, research methodology, and cross-border technical expertise."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+    <!-- Header -->
+    <div class="mb-12">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-4">
+        Editorial Independence & Methodology
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
+        Bridging the Global Tech & Chinese Regulatory Divide.
+      </h1>
+      <p class="text-lg text-slate-300 leading-relaxed">
+        ChinaTechStack was established by cross-border solutions architects, IT compliance specialists, and enterprise systems engineers to provide objective, code-level, and statutory clarity for multinational technology teams.
+      </p>
+    </div>
+
+    <!-- Core Philosophy Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-14">
+      <div class="p-6 rounded-xl border border-slate-800 bg-slate-900/60">
+        <div class="text-2xl mb-3">🛠️</div>
+        <h3 class="text-lg font-bold text-white mb-2">Code & Architecture First</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          We don't publish speculative business opinions. Every guide includes real architecture diagrams, code implementations, API endpoints, and step-by-step technical workflows.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-slate-800 bg-slate-900/60">
+        <div class="text-2xl mb-3">⚖️</div>
+        <h3 class="text-lg font-bold text-white mb-2">Statutory Grounding</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          All regulatory interpretations cite primary statutes from the MIIT, CAC, SAFE, and STA, tracking actual enforcement actions rather than second-hand rumors.
+        </p>
+      </div>
+    </div>
+
+    <!-- Editorial Standards & EEAT -->
+    <div class="prose prose-invert prose-slate max-w-none text-sm text-slate-300">
+      <h2 class="text-2xl font-bold text-white">Our Research & Verification Process</h2>
+      <p>
+        Operating digital services across the Chinese border requires balancing technical performance against stringent legal constraints. Our research focuses on four interconnected pillars:
+      </p>
+      <ul>
+        <li><strong>Infrastructure:</strong> Navigating server hosting within the Great Firewall, ICP Bei'an vs Commercial licenses, and latency optimization.</li>
+        <li><strong>Legal & Data:</strong> Personal Information Protection Law (PIPL) compliance, Cross-Border Data Transfer (CBDT) standard contracts, and Multi-Level Protection Scheme (MLPS 2.0).</li>
+        <li><strong>FinTech:</strong> WeChat Pay & Alipay payment integration, cross-border settlement, and SAFE foreign exchange compliance.</li>
+        <li><strong>Enterprise Software:</strong> Integrating global ERP platforms (SAP, Oracle, NetSuite) with China's Golden Tax Phase IV (数电发票) and corporate communication tools (WeCom/DingTalk).</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-white mt-10">Editorial Independence</h2>
+      <p>
+        ChinaTechStack operates independently. While we may review third-party cloud providers, payment gateways, and compliance software, our technical evaluations remain unbiased and driven strictly by enterprise utility, cost, and legal defensibility.
+      </p>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-14 p-8 rounded-2xl border border-blue-500/20 bg-blue-950/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <h4 class="text-lg font-bold text-white">Have Questions or Need Advisory?</h4>
+        <p class="text-xs text-slate-400 mt-1">Our team provides advisory briefings for corporate tech teams.</p>
+      </div>
+      <a
+        href="/contact"
+        class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition-colors"
+      >
+        Get in Touch
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,263 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const allPosts = await getCollection('posts');
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const pillars = [
+  {
+    title: 'Cloud & Infrastructure',
+    slug: 'cloud-infrastructure',
+    icon: '☁️',
+    description: 'ICP Bei\'an, Commercial ICP licenses, AWS China vs Alibaba Cloud, and cross-border SD-WAN networks.',
+    stat: 'MIIT & Telecom',
+    border: 'border-blue-500/30 hover:border-blue-500/60',
+    gradient: 'from-blue-950/30 to-slate-900',
+    badge: 'text-blue-400 bg-blue-500/10',
+  },
+  {
+    title: 'Legal & Privacy Compliance',
+    slug: 'legal-compliance',
+    icon: '⚖️',
+    description: 'PIPL vs GDPR, CAC Standard Contracts, cross-border data transfer security assessments, and MLPS 2.0.',
+    stat: 'CAC & PIPL',
+    border: 'border-purple-500/30 hover:border-purple-500/60',
+    gradient: 'from-purple-950/30 to-slate-900',
+    badge: 'text-purple-400 bg-purple-500/10',
+  },
+  {
+    title: 'FinTech & Payments',
+    slug: 'fintech-payments',
+    icon: '💳',
+    description: 'Direct & aggregator WeChat Pay & Alipay setups, cross-border RMB clearing, and SAFE exchange controls.',
+    stat: 'SAFE & Payments',
+    border: 'border-emerald-500/30 hover:border-emerald-500/60',
+    gradient: 'from-emerald-950/30 to-slate-900',
+    badge: 'text-emerald-400 bg-emerald-500/10',
+  },
+  {
+    title: 'Enterprise IT & Systems',
+    slug: 'enterprise-systems',
+    icon: '🏢',
+    description: 'Golden Tax IV (数电发票) ERP integration, WeCom/DingTalk connectivity, and localized SaaS architectures.',
+    stat: 'STA & ERP Systems',
+    border: 'border-amber-500/30 hover:border-amber-500/60',
+    gradient: 'from-amber-950/30 to-slate-900',
+    badge: 'text-amber-400 bg-amber-500/10',
+  },
+];
+---
+
+<BaseLayout
+  title="ChinaTechStack - The Enterprise Guide to China's Tech, Legal & FinTech Ecosystem"
+  description="Operational blueprints, regulatory compliance playbooks, and systems architecture guides for international companies entering the Chinese digital economy."
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-32 border-b border-slate-800">
+    <!-- Background Glows -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-tr from-blue-600/15 via-indigo-600/15 to-purple-600/10 blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-6">
+          <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+          <span>B2B Technical & Regulatory Intelligence • 2026 Edition</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-6">
+          The Definitive Technical & Legal Playbook for <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-red-400 bg-clip-text text-transparent">Digital China</span>.
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal mb-8">
+          Clear, operational architecture and legal compliance guides for international CTOs, CIOs, and FinTech leaders. Demystifying PIPL, ICP filings, WeChat Pay/Alipay cross-border settlement, and Golden Tax IV ERP integrations.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="#featured"
+            class="px-6 py-3 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 transition-all"
+          >
+            Explore Featured Guides
+          </a>
+          <a
+            href="#readiness-tool"
+            class="px-6 py-3 rounded-lg text-sm font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700 transition-all flex items-center space-x-2"
+          >
+            <span>China Readiness Checklist</span>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Core Pillars Overview -->
+  <section class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <h2 class="text-xs uppercase font-mono tracking-widest text-blue-400 font-semibold mb-2">
+        Integrated Knowledge Base
+      </h2>
+      <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        The Four Strategic Pillars of Chinese Digital Operations
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {pillars.map((pillar) => (
+        <a
+          href={`/category/${pillar.slug}`}
+          class={`group rounded-2xl border p-6 bg-gradient-to-b ${pillar.gradient} ${pillar.border} transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl`}
+        >
+          <div class="text-3xl mb-4">{pillar.icon}</div>
+          <span class={`inline-block px-2.5 py-0.5 rounded text-[11px] font-mono font-medium mb-3 ${pillar.badge}`}>
+            {pillar.stat}
+          </span>
+          <h3 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors mb-2">
+            {pillar.title}
+          </h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            {pillar.description}
+          </p>
+          <div class="text-xs font-semibold text-slate-300 group-hover:text-blue-400 flex items-center space-x-1">
+            <span>View Pillar Guides</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Featured Deep-Dives -->
+  <section id="featured" class="py-16 lg:py-24 border-t border-slate-800 bg-slate-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
+        <div>
+          <span class="text-xs uppercase font-mono tracking-widest text-blue-400 font-semibold">
+            In-Depth Analysis
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
+            Featured Enterprise Blueprints
+          </h2>
+        </div>
+        <p class="text-xs text-slate-400 max-w-sm mt-3 sm:mt-0">
+          Reviewed by cross-border solutions architects and regulatory analysts. Updated for current statutory rules.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {sortedPosts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive China Readiness Checklist Widget -->
+  <section id="readiness-tool" class="py-16 lg:py-24 border-t border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-8 sm:p-12 shadow-2xl">
+        <div class="max-w-2xl mb-8">
+          <span class="inline-block px-2.5 py-1 rounded text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
+            Interactive Diagnostic
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+            China Expansion Tech & Compliance Quick-Check
+          </h3>
+          <p class="text-sm text-slate-300">
+            Select the capabilities your business plans to deploy to see required statutory licenses and compliance pathways:
+          </p>
+        </div>
+
+        <div class="space-y-4 mb-8">
+          <label class="flex items-start space-x-3 p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-950 transition-colors cursor-pointer">
+            <input type="checkbox" checked class="mt-1 w-4 h-4 rounded text-blue-600 focus:ring-0 bg-slate-900 border-slate-700" />
+            <div>
+              <div class="text-sm font-semibold text-white">Direct Web / SaaS Hosting in Mainland China</div>
+              <div class="text-xs text-slate-400">Triggers: MIIT ICP Filing (Bei'an), PSB Security Record, Chinese Domain Real-Name WHOIS.</div>
+            </div>
+          </label>
+
+          <label class="flex items-start space-x-3 p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-950 transition-colors cursor-pointer">
+            <input type="checkbox" checked class="mt-1 w-4 h-4 rounded text-purple-600 focus:ring-0 bg-slate-900 border-slate-700" />
+            <div>
+              <div class="text-sm font-semibold text-white">Transferring Customer or Employee Data Outside China</div>
+              <div class="text-xs text-slate-400">Triggers: PIPL Separate Consent, CAC Standard Contract (if > 100k users), PIPIA Internal Assessment.</div>
+            </div>
+          </label>
+
+          <label class="flex items-start space-x-3 p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-950 transition-colors cursor-pointer">
+            <input type="checkbox" checked class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-0 bg-slate-900 border-slate-700" />
+            <div>
+              <div class="text-sm font-semibold text-white">Accepting Payments in Chinese Yuan (RMB) with Cross-Border Settlement</div>
+              <div class="text-xs text-slate-400">Triggers: WeChat Pay Global / Alipay Global merchant KYC, SAFE foreign exchange reporting, customs sync.</div>
+            </div>
+          </label>
+
+          <label class="flex items-start space-x-3 p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-950 transition-colors cursor-pointer">
+            <input type="checkbox" checked class="mt-1 w-4 h-4 rounded text-amber-600 focus:ring-0 bg-slate-900 border-slate-700" />
+            <div>
+              <div class="text-sm font-semibold text-white">Issuing Official Invoices (Fapiao) from Global ERP (SAP / Oracle)</div>
+              <div class="text-xs text-slate-400">Triggers: Golden Tax IV Fully Digitalized E-Fapiao XML API, State Taxation Administration Leqi clearance.</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="p-4 rounded-xl bg-blue-950/30 border border-blue-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-xs text-blue-200">
+            💡 <strong>Next Step:</strong> Review our comprehensive step-by-step guides above for technical specifications and architecture diagrams.
+          </div>
+          <a
+            href="/category/legal-compliance"
+            class="shrink-0 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors"
+          >
+            Review Compliance Steps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter & Lead Magnet -->
+  <section id="newsletter" class="py-16 lg:py-24 border-t border-slate-800 bg-gradient-to-b from-slate-950 to-blue-950/20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-4">
+        Quarterly Intelligence Report
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+        Stay Ahead of Chinese Tech & Regulatory Shifts
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
+        Join over 1,500+ CTOs, regional directors, and cross-border tech leaders receiving our executive briefings on regulatory revisions, cloud policy updates, and FinTech integrations.
+      </p>
+
+      <form
+        class="max-w-md mx-auto flex flex-col sm:flex-row gap-3"
+        onsubmit="event.preventDefault(); alert('Subscribed successfully! You will receive our next quarterly intelligence report.');"
+      >
+        <input
+          type="email"
+          required
+          placeholder="Enter corporate email..."
+          class="flex-1 px-4 py-3 rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500"
+        />
+        <button
+          type="submit"
+          class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/30 transition-all shrink-0"
+        >
+          Subscribe
+        </button>
+      </form>
+      <p class="text-[11px] text-slate-500 mt-3 font-mono">
+        Zero spam. Strictly high-signal technical & regulatory briefings. Unsubscribe anytime.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

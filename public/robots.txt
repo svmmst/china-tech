@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://china.740808.xyz/sitemap-index.xml

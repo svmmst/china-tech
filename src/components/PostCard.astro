@@ -1,0 +1,99 @@
+---
+interface Props {
+  post: {
+    id: string;
+    data: {
+      title: string;
+      description: string;
+      pubDate: Date;
+      category: string;
+      categoryLabel: string;
+      tags: string[];
+      readingTime: string;
+      cpcTier?: string;
+      featured?: boolean;
+    };
+  };
+}
+
+const { post } = Astro.props;
+const { data, id } = post;
+
+const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
+  'cloud-infrastructure': {
+    bg: 'bg-blue-500/10',
+    text: 'text-blue-400',
+    border: 'border-blue-500/20',
+  },
+  'legal-compliance': {
+    bg: 'bg-purple-500/10',
+    text: 'text-purple-400',
+    border: 'border-purple-500/20',
+  },
+  'fintech-payments': {
+    bg: 'bg-emerald-500/10',
+    text: 'text-emerald-400',
+    border: 'border-emerald-500/20',
+  },
+  'enterprise-systems': {
+    bg: 'bg-amber-500/10',
+    text: 'text-amber-400',
+    border: 'border-amber-500/20',
+  },
+};
+
+const badgeStyle = categoryColors[data.category] || categoryColors['cloud-infrastructure'];
+const formattedDate = new Date(data.pubDate).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+---
+
+<article class="group relative flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-6 transition-all duration-200 hover:-translate-y-1 hover:border-slate-700 hover:bg-slate-900 hover:shadow-xl hover:shadow-blue-950/30">
+  <div>
+    <!-- Top Metadata Header -->
+    <div class="flex items-center justify-between gap-2 mb-3 text-xs">
+      <a
+        href={`/category/${data.category}`}
+        class={`inline-flex items-center px-2.5 py-1 rounded-md font-medium border ${badgeStyle.bg} ${badgeStyle.text} ${badgeStyle.border} transition-opacity hover:opacity-80`}
+      >
+        {data.categoryLabel}
+      </a>
+      <div class="flex items-center space-x-2 text-slate-400 font-mono text-[11px]">
+        <span>{data.readingTime}</span>
+        <span>•</span>
+        <time datetime={data.pubDate.toISOString()}>{formattedDate}</time>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <h3 class="text-lg lg:text-xl font-bold tracking-tight text-white group-hover:text-blue-400 transition-colors line-clamp-2 mb-2.5">
+      <a href={`/posts/${id}`} class="focus:outline-none">
+        <span class="absolute inset-0" aria-hidden="true"></span>
+        {data.title}
+      </a>
+    </h3>
+
+    <!-- Description -->
+    <p class="text-sm text-slate-400 line-clamp-3 leading-relaxed mb-4">
+      {data.description}
+    </p>
+  </div>
+
+  <!-- Bottom Tags & Arrow -->
+  <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between">
+    <div class="flex flex-wrap gap-1.5">
+      {data.tags.slice(0, 3).map((tag) => (
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-400">
+          #{tag}
+        </span>
+      ))}
+    </div>
+    <span class="text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+      </svg>
+    </span>
+  </div>
+</article>

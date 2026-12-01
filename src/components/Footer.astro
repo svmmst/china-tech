@@ -1,0 +1,95 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-800/80 bg-slate-950 text-slate-400 py-12 lg:py-16 text-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12 mb-12">
+      <!-- Brand & Mission -->
+      <div class="md:col-span-1 space-y-4">
+        <div class="flex items-center space-x-2">
+          <div class="w-7 h-7 rounded-md bg-gradient-to-br from-blue-600 to-red-600 flex items-center justify-center text-white font-bold text-sm">
+            C
+          </div>
+          <span class="text-base font-bold text-white tracking-tight">China<span class="text-blue-500">Tech</span>Stack</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          The definitive technical and regulatory knowledge hub for international CTOs, CIOs, legal counsels, and product leaders expanding into the Chinese digital market.
+        </p>
+        <div class="pt-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            Updated for 2026 Regulations
+          </span>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div>
+        <h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-4 font-mono">Core Verticals</h4>
+        <ul class="space-y-2.5 text-xs">
+          <li>
+            <a href="/category/cloud-infrastructure" class="hover:text-blue-400 transition-colors">
+              Cloud & Web Hosting (ICP, CDN, MIIT)
+            </a>
+          </li>
+          <li>
+            <a href="/category/legal-compliance" class="hover:text-blue-400 transition-colors">
+              Legal & Privacy Compliance (PIPL, CAC, MLPS)
+            </a>
+          </li>
+          <li>
+            <a href="/category/fintech-payments" class="hover:text-blue-400 transition-colors">
+              FinTech & Payments (WeChat Pay, Alipay, SAFE)
+            </a>
+          </li>
+          <li>
+            <a href="/category/enterprise-systems" class="hover:text-blue-400 transition-colors">
+              Enterprise IT & Tax (数电发票, ERP, WeCom)
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Regulatory Frameworks -->
+      <div>
+        <h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-4 font-mono">Governing Authorities</h4>
+        <ul class="space-y-2.5 text-xs text-slate-400">
+          <li class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+            <span>MIIT (Ministry of Industry and Info Tech)</span>
+          </li>
+          <li class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+            <span>CAC (Cyberspace Administration of China)</span>
+          </li>
+          <li class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>SAFE (Foreign Exchange Administration)</span>
+          </li>
+          <li class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span>STA (State Taxation Administration)</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Compliance & Disclaimer -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-semibold text-slate-200 uppercase tracking-wider font-mono">Legal Notice</h4>
+        <p class="text-[11px] text-slate-400 leading-normal">
+          Disclaimer: Content provided by ChinaTechStack is for informational, technical, and educational purposes only and does not constitute formal legal, financial, or tax counsel. Consult certified licensed attorneys and tax professionals before executing cross-border structures.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400">
+      <p>© {currentYear} ChinaTechStack. All rights reserved.</p>
+      <div class="flex items-center space-x-6 mt-4 sm:mt-0">
+        <a href="/about" class="hover:text-slate-300 transition-colors">About Us</a>
+        <a href="/contact" class="hover:text-slate-300 transition-colors">Enterprise Inquiries</a>
+        <a href="/privacy" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
