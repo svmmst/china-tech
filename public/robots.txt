@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://china.740808.xyz/sitemap-index.xml
+Sitemap: https://china.740808.xyz/sitemap-0.xml
+Sitemap: https://china.740808.xyz/sitemap.txt
