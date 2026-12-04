@@ -6,6 +6,7 @@ https://china.740808.xyz/category/fintech-payments/
 https://china.740808.xyz/category/legal-compliance/
 https://china.740808.xyz/contact/
 https://china.740808.xyz/posts/accepting-wechat-pay-alipay-foreign-merchants/
+https://china.740808.xyz/posts/alibaba-cloud-vs-tencent-cloud-vs-huawei-cloud-comparison/
 https://china.740808.xyz/posts/aws-china-vs-alibaba-cloud-azure-china-guide/
 https://china.740808.xyz/posts/china-capital-repatriation-safe-profit-guide/
 https://china.740808.xyz/posts/china-cdn-edge-delivery-icp-near-china-guide/
@@ -20,4 +21,6 @@ https://china.740808.xyz/posts/china-pipl-compliance-foreign-companies/
 https://china.740808.xyz/posts/european-sme-china-digital-compliance-playbook/
 https://china.740808.xyz/posts/how-to-get-china-icp-license-guide/
 https://china.740808.xyz/posts/ibm-china-enterprise-it-compliance-case-study/
+https://china.740808.xyz/posts/what-is-xinchuang-china-it-application-innovation-ecosystem-guide/
+https://china.740808.xyz/posts/why-china-mobile-awarded-ibm-xinchuang-contract-analysis/
 https://china.740808.xyz/privacy/
